@@ -1,0 +1,10 @@
+<article class="product-card reveal">
+  <a class="product-image image-skeleton" href="{% url 'store:product_detail' product.slug %}">
+    {% if badge %}<span class="product-badge {% if badge == 'Featured' %}badge-featured{% endif %}">{{ badge }}</span>{% endif %}
+    {% if product.main_image %}<img src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy">{% endif %}
+    <span class="product-view">View item <svg><use href="#i-arrow"/></svg></span>
+  </a>
+  <div class="product-info"><span class="product-category">{{ product.category.name }}</span><a class="product-name" href="{% url 'store:product_detail' product.slug %}">{{ product.name }}</a>
+    <div class="product-card-bottom"><span class="stock-state {% if not product.in_stock %}stock-out{% endif %}">{% if product.in_stock %}In stock{% else %}Out of stock{% endif %}</span><button class="quick-add" type="button" data-add-to-cart data-product-id="{{ product.id }}" {% if not product.in_stock %}disabled{% endif %} aria-label="Add {{ product.name }} to bag"><svg><use href="#i-bag"/></svg><span>Add</span></button></div>
+  </div>
+</article>

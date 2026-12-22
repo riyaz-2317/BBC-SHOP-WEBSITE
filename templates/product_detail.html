@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | BBC ENTERPRISES{% endblock %}
+{% block description %}{{ seo_description|truncatechars:160 }}{% endblock %}
+{% block content %}
+<div class="wrap breadcrumbs"><a href="{% url 'store:home' %}">Home</a><span>/</span><a href="{% url 'store:products' %}">Products</a><span>/</span><span>{{ product.name }}</span></div>
+<section class="wrap detail-layout">
+  <div class="detail-gallery">
+    <div class="detail-main-image image-skeleton"><img id="detail-main-image" src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy"></div>
+    {% if product.images.all %}<div class="thumbnail-row"><button class="gallery-thumb active" type="button" data-gallery-image="{{ product.main_image.url }}"><img src="{{ product.main_image.url }}" alt="View {{ product.name }}" loading="lazy"></button>{% for image in product.images.all %}<button class="gallery-thumb" type="button" data-gallery-image="{{ image.image.url }}"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}" loading="lazy"></button>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="detail-copy"><span class="product-category">{{ product.category.name }}</span>{% if product.is_new_arrival %}<span class="detail-tag">New arrival</span>{% endif %}<h1>{{ product.name }}</h1>
+    {% if product.brand %}<p class="detail-brand">Brand: {{ product.brand }}</p>{% endif %}{% if product.description %}<div class="detail-description">{{ product.description|linebreaks }}</div>{% endif %}{% if product.options %}<p class="detail-options"><strong>Options:</strong> {{ product.options }}</p>{% endif %}
+    <div class="detail-stock {% if not product.in_stock %}stock-out{% endif %}">{% if product.in_stock %}<span></span> In stock{% else %}Out of stock{% endif %}</div>
+    {% if product.in_stock %}<div class="detail-buy-row"><div class="quantity-control"><button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button><input id="detail-qty" type="number" min="1" max="{{ product.stock_quantity }}" value="1" aria-label="Quantity"></div><button class="button button-primary add-detail" type="button" data-add-to-cart data-product-id="{{ product.id }}">Add to Bag</button></div><button class="button button-whatsapp detail-whatsapp" type="button" data-open-order data-product-id="{{ product.id }}"><svg><use href="#i-whatsapp"/></svg> Order on WhatsApp</button>{% endif %}
+    <p class="order-note">Send a WhatsApp request and the shop will confirm availability and price.</p>
+  </div>
+</section>
+{% if related_products %}<section class="section wrap"><div class="section-heading"><div><span class="eyebrow">MORE TO MAKE YOU SMILE</span><h2>Related finds</h2></div></div><div class="product-grid">{% for product in related_products %}{% include "includes/product_card.html" with product=product %}{% endfor %}</div></section>{% endif %}
+{% endblock %}

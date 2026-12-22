@@ -1,0 +1,14 @@
+{% extends "owner/base_owner.html" %}
+{% block title %}{% if product %}Edit product{% else %}Add product{% endif %} | BBC ENTERPRISES{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><a class="back-link" href="{% url 'accounts:products' %}">← Products</a><h1>{% if product %}Edit product{% else %}Add a product{% endif %}</h1><p>Keep product information clear and up to date.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="admin-form product-edit-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="admin-panel form-section"><div class="form-section-title"><span>01</span><div><h2>Product details</h2><p>What should customers know about it?</p></div></div><div class="form-grid">
+    {% for field in form %}<div class="form-field {% if field.name == 'description' or field.name == 'options' %}wide-field{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-star">*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}{% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+    <div class="form-field wide-field"><label for="gallery-images">Additional product images</label><input id="gallery-images" class="form-control" type="file" name="gallery_images" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple><small class="field-help">JPG, PNG or WebP, up to 5 MB each.</small></div>
+  </div></section>
+  {% if existing_images %}<section class="admin-panel form-section"><div class="form-section-title"><span>02</span><div><h2>Gallery images</h2><p>Remove extra images that are no longer needed.</p></div></div><div class="existing-images">{% for image in existing_images %}<div class="existing-image"><img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}" loading="lazy"><span>{{ image.alt_text }}</span><form method="post" action="{% url 'accounts:product_image_delete' product.id image.id %}">{% csrf_token %}<button class="small-action danger" type="submit">Remove</button></form></div>{% endfor %}</div></section>{% endif %}
+  <div class="form-actions"><a class="admin-button" href="{% url 'accounts:products' %}">Cancel</a><button class="admin-button soft" type="submit" name="action" value="draft">Save as Draft</button><button class="admin-button primary" type="submit" name="action" value="publish">Publish product</button></div>
+</form>
+{% endblock %}

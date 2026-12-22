@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Shop All Products | BBC ENTERPRISES{% endblock %}
+{% block description %}Explore toys, gifts and novelty finds at BBC ENTERPRISES in Ponnur. Browse our latest collection.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="eyebrow">A WORLD OF LITTLE SURPRISES</span><h1>Find your next <span>happy thing.</span></h1><p>Explore toys, gifts, novelty finds and kids' products.</p></div></section>
+<section class="section wrap listing-section">
+  <form class="filter-bar" method="get" action="{% url 'store:products' %}">
+    <label class="listing-search"><svg><use href="#i-search"/></svg><span class="sr-only">Search products</span><input name="q" value="{{ query }}" placeholder="Search toys, gifts and more"></label>
+    <label class="filter-select"><span class="sr-only">Category</span><select name="category"><option value="">All collections</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></label>
+    <label class="filter-select"><span class="sr-only">Sort products</span><select name="sort"><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Name A–Z</option></select></label>
+    <button class="button button-primary filter-submit">Apply</button>
+  </form>
+  <div class="listing-meta"><span>{% if page_obj.paginator.count %}Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} finds{% else %}No finds just yet{% endif %}</span>{% if query %}<a href="{% url 'store:products' %}">Clear search</a>{% endif %}</div>
+  {% if page_obj.object_list %}<div class="product-grid">{% for product in page_obj %}{% include "includes/product_card.html" with product=product %}{% endfor %}</div>
+  {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Pagination">{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&category={{ selected_category }}&sort={{ sort }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&category={{ selected_category }}&sort={{ sort }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+  {% else %}<div class="empty-state"><span class="empty-orbit"></span><h2>No matches this time</h2><p>Try a different search or explore all our products.</p><a class="button button-primary" href="{% url 'store:products' %}">Browse all products</a></div>{% endif %}
+</section>
+{% endblock %}

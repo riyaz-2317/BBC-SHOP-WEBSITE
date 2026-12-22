@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213D"><title>{% block title %}Owner Dashboard | BBC ENTERPRISES{% endblock %}</title><meta name="description" content="{% block description %}Private BBC ENTERPRISES owner workspace for managing the shop.{% endblock %}"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{% static 'css/admin.css' %}"><link rel="stylesheet" href="{% static 'css/admin-extra.css' %}"></head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-sidebar" data-sidebar>
+    <a class="admin-brand" href="{% url 'accounts:dashboard' %}"><span class="brand-mark">BBC</span><span>ENTERPRISES<small>OWNER STUDIO</small></span></a>
+    <span class="sidebar-label">WORKSPACE</span>
+    <nav class="admin-nav"><a href="{% url 'accounts:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg> Dashboard</a><a href="{% url 'accounts:products' %}" class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> Products</a><a href="{% url 'accounts:categories' %}" class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9Z"/><circle cx="12" cy="12" r="2"/></svg> Categories</a></nav>
+    <div class="sidebar-bottom"><a href="{% url 'store:home' %}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg> View storefront</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Sign out</button></form></div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar"><button class="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-sidebar-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="topbar-title">BBC <span>/</span> Owner Studio</div><div class="topbar-user"><span class="user-avatar">{{ request.user.username|slice:":1"|upper }}</span><span>{{ request.user.get_full_name|default:request.user.username }}</span></div></header>
+    {% if messages %}<div class="admin-flashes">{% for message in messages %}<div class="admin-flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    <main class="admin-content">{% block content %}{% endblock %}</main>
+    <nav class="admin-bottom-nav"><a href="{% url 'accounts:dashboard' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg><small>Home</small></a><a href="{% url 'accounts:products' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><small>Products</small></a><a href="{% url 'accounts:categories' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9Z"/><circle cx="12" cy="12" r="2"/></svg><small>Categories</small></a></nav>
+  </div>
+</div>
+<script src="{% static 'js/admin.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body></html>

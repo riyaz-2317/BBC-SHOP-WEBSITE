@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Page not found | BBC ENTERPRISES{% endblock %}
+{% block description %}The page you are looking for could not be found. Visit BBC ENTERPRISES to browse toys and gifts.{% endblock %}
+{% block content %}<section class="empty-state page-not-found"><span class="empty-orbit"></span><span class="eyebrow">404 · THIS PAGE WANDERED OFF</span><h1>Oops, no happy thing here.</h1><p>Let's find your way back to the good stuff.</p><a class="button button-primary" href="{% url 'store:home' %}">Back to home</a></section>{% endblock %}

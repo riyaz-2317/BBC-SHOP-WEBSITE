@@ -1,0 +1,124 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213D">
+  <title>{% block title %}BBC ENTERPRISES | Toys and Gifts in Ponnur{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ seo_description|default:'Discover toys, gifts and delightful finds at BBC ENTERPRISES in Ponnur, Andhra Pradesh.'|truncatechars:160 }}{% endblock %}">
+  <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ seo_title|default:'BBC ENTERPRISES | Toys and Gifts in Ponnur' }}">
+  <meta property="og:description" content="{{ seo_description|default:'Discover toys, gifts and delightful finds at BBC ENTERPRISES in Ponnur, Andhra Pradesh.'|truncatechars:160 }}">
+  <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ seo_title|default:'BBC ENTERPRISES | Toys and Gifts in Ponnur' }}">
+  <meta name="twitter:description" content="{{ seo_description|default:'Discover toys, gifts and delightful finds at BBC ENTERPRISES in Ponnur, Andhra Pradesh.'|truncatechars:160 }}">
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/order-panel.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.6A8.5 8.5 0 0 1 8.4 3.5 8.5 8.5 0 1 0 20.5 15.6Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 21l1.6-4.6a8.6 8.6 0 1 1 15.9-4.6Z"/><path d="M8.2 8.1c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .6.6 1 1.3 1.7 2.4 2.2.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5 0 .4-.2 1.2-.8 1.6-.6.4-1.3.6-2 .4-1.2-.2-2.7-.9-4.1-2.2-1.2-1.1-2-2.5-2.2-3.5-.2-.9.1-1.7.6-2.3Z"/></symbol>
+  </svg>
+  <div class="announcement">A little joy is always in style <span aria-hidden="true">·</span> BBC ENTERPRISES, Ponnur</div>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="{% url 'store:home' %}" aria-label="BBC ENTERPRISES home">
+        <span class="brand-mark">BBC</span><span class="brand-text">ENTERPRISES<small>TOYS &amp; GIFTS</small></span>
+      </a>
+      <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'store:home' %}">Home</a>
+        <a href="{% url 'store:products' %}">All Products</a>
+        <a href="{% url 'store:products' %}?q=Toys">Toys</a>
+        <a href="{% url 'store:products' %}?q=Gifts">Gifts</a>
+        <a href="{% url 'store:products' %}?q=Novelty">Fancy &amp; Novelty</a>
+        <a href="{% url 'store:products' %}?sort=newest">New Arrivals</a>
+        <a href="{% url 'store:home' %}#visit-store">Location</a>
+      </nav>
+      <div class="header-actions">
+        <form class="header-search" action="{% url 'store:products' %}" method="get" role="search">
+          <label class="sr-only" for="header-query">Search products</label>
+          <input id="header-query" name="q" placeholder="Find something fun…" value="{{ request.GET.q|default:'' }}">
+          <button aria-label="Search"><svg><use href="#i-search"/></svg></button>
+        </form>
+        <button class="icon-button theme-toggle" type="button" aria-label="Toggle color theme"><svg class="theme-sun"><use href="#i-sun"/></svg><svg class="theme-moon"><use href="#i-moon"/></svg></button>
+        <a class="cart-link" href="{% url 'store:cart' %}" aria-label="Shopping bag">
+          <svg><use href="#i-bag"/></svg><span class="cart-label">Bag</span><span class="cart-count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  {% if messages %}<div class="flash-stack wrap" aria-live="polite">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  <main>{% block content %}{% endblock %}</main>
+  <div class="order-backdrop" data-order-backdrop hidden></div>
+  <section class="order-panel" data-order-panel role="dialog" aria-modal="true" aria-labelledby="order-panel-title" aria-hidden="true" tabindex="-1">
+    <header class="order-panel-header">
+      <div><span class="eyebrow">BBC ENTERPRISES</span><h2 id="order-panel-title">Order on WhatsApp</h2></div>
+      <button class="order-panel-close" type="button" data-order-close aria-label="Close order panel"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <div class="order-panel-body">
+      <section class="order-items-section" aria-labelledby="order-items-heading">
+        <h3 id="order-items-heading">Your items</h3>
+        <div class="order-items" data-order-items aria-live="polite"><p class="order-items-status">Checking availability…</p></div>
+      </section>
+      <form class="order-panel-form" data-order-form novalidate>
+        <div class="order-field">
+          <label for="order-customer-name">Your name <span aria-hidden="true">*</span></label>
+          <input id="order-customer-name" name="customerName" type="text" maxlength="80" autocomplete="name" aria-describedby="order-name-error">
+          <p class="order-field-error" data-order-name-error id="order-name-error" role="alert" hidden>Please enter your name.</p>
+        </div>
+        <fieldset class="order-field preference-field">
+          <legend>Pickup / Delivery</legend>
+          <div class="preference-toggle" role="group" aria-label="Pickup or delivery">
+            <button type="button" data-order-preference="Pickup" aria-pressed="true">Pickup</button>
+            <button type="button" data-order-preference="Delivery" aria-pressed="false">Delivery</button>
+          </div>
+        </fieldset>
+        <div class="order-field" data-delivery-field hidden>
+          <label for="order-delivery-area">Delivery area / address <span>(optional)</span></label>
+          <input id="order-delivery-area" name="deliveryArea" type="text" maxlength="180" autocomplete="street-address">
+        </div>
+        <section class="order-location" aria-labelledby="order-location-title">
+          <h3 id="order-location-title">BBC ENTERPRISES</h3>
+          <p>No. 15, 2-1/112, SPP Rd, Ponnur, Andhra Pradesh 522124</p>
+          <a class="order-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=16.06682106622648%2C80.55006465917303" target="_blank" rel="noopener">Get Directions</a>
+        </section>
+        <button class="button button-whatsapp send-order-button" type="submit" data-send-order disabled>
+          <svg><use href="#i-whatsapp"/></svg> <span data-send-label>Send on WhatsApp</span>
+        </button>
+        <p class="order-panel-note">Send the message in WhatsApp. The shop will confirm availability and price there.</p>
+        <p class="order-panel-status" data-order-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><a class="brand brand-light" href="{% url 'store:home' %}"><span class="brand-mark">BBC</span><span class="brand-text">ENTERPRISES<small>TOYS &amp; GIFTS</small></span></a><p>Little moments. Big smiles. Find toys, gifts and delightful surprises at BBC ENTERPRISES.</p></div>
+      <div><h3>Explore</h3><a href="{% url 'store:products' %}">All Products</a><a href="{% url 'store:products' %}?sort=newest">New Arrivals</a><a href="{% url 'store:cart' %}">Your Bag</a></div>
+      <div class="footer-location"><h3>Visit Our Store</h3><p><strong>BBC ENTERPRISES</strong><br>No. 15, 2-1/112, SPP Rd, Ponnur, Andhra Pradesh 522124</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=16.06682106622648%2C80.55006465917303" target="_blank" rel="noopener">Get Directions</a><a href="https://wa.me/919701990273" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="tel:+919701990273">+91 9701990273</a></div>
+    </div>
+    <div class="wrap footer-bottom"><span>BBC ENTERPRISES · Toys and Gifts</span><span>Prop. Abdul Rahman (BBC) · Fayaz Ahmmad (Son)</span></div>
+  </footer>
+  <script>window.BBC_CART_VALIDATE_URL="{% url 'store:validate_cart' %}";window.BBC_WHATSAPP_NUMBER="{{ WHATSAPP_NUMBER|default:'919701990273' }}";</script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/cart.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

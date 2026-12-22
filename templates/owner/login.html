@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Owner sign in | BBC ENTERPRISES{% endblock %}
+{% block description %}Secure sign-in for the BBC ENTERPRISES owner workspace.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="owner-login-wrap"><div class="owner-login-card"><a class="brand" href="{% url 'store:home' %}"><span class="brand-mark">BBC</span><span class="brand-text">ENTERPRISES<small>OWNER AREA</small></span></a><span class="eyebrow">PRIVATE SHOP DASHBOARD</span><h1>Welcome back.</h1><p>Sign in with your staff account to manage the shop.</p>
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <form method="post" class="owner-login-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}{% if form.username.errors %}<div class="field-error">{{ form.username.errors }}</div>{% endif %}<label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}{% if form.password.errors %}<div class="field-error">{{ form.password.errors }}</div>{% endif %}<button class="button button-primary" type="submit" {% if locked %}disabled{% endif %}>Sign in to dashboard <svg><use href="#i-arrow"/></svg></button></form>
+  <a class="back-store" href="{% url 'store:home' %}">← Back to storefront</a></div></section>
+{% endblock %}

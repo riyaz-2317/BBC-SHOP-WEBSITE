@@ -1,0 +1,20 @@
+{% extends "owner/base_owner.html" %}
+{% block title %}Dashboard | BBC ENTERPRISES{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><span class="admin-eyebrow">YOUR SHOP AT A GLANCE</span><h1>Dashboard</h1><p>Welcome, {{ request.user.get_full_name|default:request.user.username }}. Here's how things are looking.</p></div><a class="admin-button primary" href="{% url 'accounts:product_add' %}">Add product</a></div>
+<section class="metric-grid">
+  <article class="metric-card"><span class="metric-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="metric-label">Total products</span><strong>{{ total_products }}</strong><small>Across every status</small></article>
+  <article class="metric-card"><span class="metric-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="metric-label">Active products</span><strong>{{ active_products }}</strong><small>Visible in storefront</small></article>
+  <article class="metric-card"><span class="metric-icon icon-red"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><span class="metric-label">Out of stock</span><strong>{{ out_of_stock }}</strong><small>Needs a restock</small></article>
+  <article class="metric-card"><span class="metric-icon icon-yellow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m15 15 3 3 3-3"/></svg></span><span class="metric-label">Low stock</span><strong>{{ low_stock }}</strong><small>At or below {{ LOW_STOCK_THRESHOLD|default:"5" }} items</small></article>
+  <article class="metric-card"><span class="metric-icon icon-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9Z"/><circle cx="12" cy="12" r="2"/></svg></span><span class="metric-label">Categories</span><strong>{{ total_categories }}</strong><small>Product collections</small></article>
+</section>
+<div class="dashboard-grid">
+  <section class="admin-panel"><div class="panel-heading"><div><h2>Recently added</h2><p>Your latest product additions</p></div><a href="{% url 'accounts:products' %}">View all</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Status</th></tr></thead><tbody>{% for product in recent_products %}<tr><td><div class="table-product"><img src="{{ product.main_image.url }}" alt="{{ product.name }}" loading="lazy"><div><strong>{{ product.name }}</strong><small>{{ product.sku }}</small></div></div></td><td>{{ product.category.name }}</td><td><span class="status-chip status-{{ product.status }}">{{ product.get_status_display }}</span></td></tr>{% empty %}<tr><td colspan="3" class="table-empty">No products yet. Add your first product to get started.</td></tr>{% endfor %}</tbody></table></div>
+  </section>
+  <section class="admin-panel low-stock-panel"><div class="panel-heading"><div><h2>Stock watch</h2><p>Products to keep an eye on</p></div><span class="panel-count">{{ low_stock_products|length }}</span></div>
+    <div class="low-stock-list">{% for product in low_stock_products %}<a class="low-stock-row" href="{% url 'accounts:product_edit' product.id %}"><span><strong>{{ product.name }}</strong><small>{{ product.category.name }}</small></span><b class="{% if product.stock_quantity == 0 %}out{% endif %}">{{ product.stock_quantity }} left</b></a>{% empty %}<p class="table-empty">No low-stock products to show.</p>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

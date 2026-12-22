@@ -1,0 +1,4 @@
+Django==5.2.20
+python-decouple==3.8
+Pillow==12.0.0
+# mysqlclient is only required when DB_ENGINE=mysql.

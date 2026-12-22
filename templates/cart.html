@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your Bag | BBC ENTERPRISES{% endblock %}
+{% block description %}Review your selected finds before sending an order request to BBC ENTERPRISES.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="page-hero cart-hero"><div class="wrap"><span class="eyebrow">YOUR LITTLE HAPPY PLACE</span><h1>Your <span>bag.</span></h1><p>Review your finds, then send your order to us on WhatsApp.</p></div></section>
+<section class="section wrap cart-page" data-cart-page>
+  <div class="cart-content" data-cart-content><div class="cart-loading">Checking product availability…</div></div>
+  <div class="cart-empty" data-cart-empty hidden><div class="empty-orbit"></div><h2>Your bag is waiting for a little joy.</h2><p>Browse our products and add something lovely.</p><a class="button button-primary" href="{% url 'store:products' %}">Explore products <svg><use href="#i-arrow"/></svg></a></div>
+</section>
+<template id="cart-line-template"><article class="cart-line"><div class="cart-line-image"><img alt="" loading="lazy"></div><div class="cart-line-info"><strong class="cart-line-name"></strong><span class="cart-line-stock"></span></div><div class="cart-line-actions"><div class="quantity-control"><button type="button" data-cart-dec aria-label="Decrease quantity">−</button><span data-cart-qty></span><button type="button" data-cart-inc aria-label="Increase quantity">+</button></div><button type="button" class="remove-line" data-cart-remove>Remove</button></div></article></template>
+{% endblock %}
